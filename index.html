@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PythonPrep · Mettl Practice</title>
+  <meta name="description" content="Interactive Python coding practice portal with Mettl-style assessment environment. 8 questions covering loops, conditions, lists, dictionaries, and more.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://skulpt.org/js/skulpt.min.js" type="text/javascript"></script>
+  <script src="https://skulpt.org/js/skulpt-stdlib.js" type="text/javascript"></script>
+</head>
+<body>
+
+  <!-- ===== TOP HEADER ===== -->
+  <div class="top-header">
+    <div class="brand">
+      <div>
+        <h1><span>Python</span>Prep · Mettl Practice</h1>
+        <div class="sub">Pre ET – Data Analytics · Python Hands-On</div>
+      </div>
+    </div>
+    <div class="right">
+      <div class="user-welcome" id="user-welcome" onclick="editUserName()">
+        Welcome, <strong id="user-name-display">Aditya Sharma</strong> <span class="edit-icon">✎</span>
+      </div>
+      <div class="progress-dots" id="progress-dots"></div>
+      <div class="q-counter" id="q-counter">Q 1/8</div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <div class="main">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+      <div class="left-tabs">
+        <button class="left-tab active" data-tab="problem" onclick="switchLeftTab('problem')">📋 Problem</button>
+        <button class="left-tab" data-tab="learn" onclick="switchLeftTab('learn')">✨ Learn First</button>
+        <button class="left-tab" data-tab="approach" onclick="switchLeftTab('approach')">🧭 Approach</button>
+      </div>
+
+      <div class="left-content">
+        <!-- PROBLEM TAB -->
+        <div class="left-pane active" id="pane-problem">
+          <div class="q-badge">
+            <span class="q-num" id="q-num">QUESTION 1</span>
+            <span class="q-diff diff-easy" id="q-diff">Easy</span>
+          </div>
+          <h2 class="q-title" id="q-title"></h2>
+          <p class="q-subtitle" id="q-subtitle"></p>
+
+          <div class="section-label">Rules</div>
+          <ul class="rules-list" id="rules-list"></ul>
+
+          <div class="section-label">Your Task</div>
+          <p class="task-text" id="task-text"></p>
+
+          <div class="section-label">Example</div>
+          <div class="example-block">
+            <div class="example-box">
+              <div class="label">Input</div>
+              <pre id="example-input"></pre>
+            </div>
+            <div class="example-box">
+              <div class="label">Expected Output</div>
+              <pre id="example-output"></pre>
+            </div>
+          </div>
+
+          <button class="explanation-toggle" onclick="toggleExplanation()">
+            ✦ Explanation
+          </button>
+          <div class="explanation-text" id="explanation-text"></div>
+        </div>
+
+        <!-- LEARN FIRST TAB -->
+        <div class="left-pane" id="pane-learn">
+          <div id="learn-content"></div>
+        </div>
+
+        <!-- APPROACH TAB -->
+        <div class="left-pane" id="pane-approach">
+          <div class="section-label">Step-by-Step Approach</div>
+          <div id="approach-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div class="editor-header">
+        <div class="lang"><span id="editor-q-num">QUESTION 1</span> · Python 3.11</div>
+        <div class="editor-btns">
+          <button class="btn-hint" onclick="toggleHints()">💡 Hints</button>
+          <button class="btn-solution" onclick="showSolution()">● Solution</button>
+          <button class="btn-run" onclick="runCode()">▶ Run</button>
+        </div>
+      </div>
+
+      <div class="editor-area">
+        <pre class="code-readonly" id="code-readonly"></pre>
+        <div class="write-marker">✏ WRITE YOUR CODE HERE</div>
+        <div class="code-editor-wrap">
+          <textarea class="code-editor" id="code-editor" spellcheck="false"></textarea>
+          <!-- Hints Panel (overlays editor) -->
+          <div class="hints-panel" id="hints-panel">
+            <div class="hints-panel-header">
+              <h3>💡 Progressive Hints</h3>
+              <button class="hints-close" onclick="toggleHints()">✕</button>
+            </div>
+            <div id="hints-list"></div>
+          </div>
+        </div>
+        <pre class="code-return" id="code-return"></pre>
+      </div>
+
+      <div class="test-results">
+        <div class="test-results-header">Test Results</div>
+        <div class="test-results-body" id="test-results-body">
+          <p class="test-placeholder">Click ▶ Run → your code runs against real test cases. No shortcuts!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BOTTOM BAR ===== -->
+  <div class="bottom-bar">
+    <div class="q-info" id="q-info">Question 1 of 8</div>
+    <div class="nav-btns">
+      <button class="nav-btn btn-prev" onclick="prevQuestion()">← Prev</button>
+      <button class="nav-btn btn-next" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
